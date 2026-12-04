@@ -3580,6 +3580,13 @@ body.modal-is-open {
   height: auto
 }
 
+.project-recording {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #171717;
+}
+
 .dorm-gallery figcaption {
   padding: 12px 16px;
   color: #555555;

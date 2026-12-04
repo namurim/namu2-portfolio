@@ -2,6 +2,12 @@
   const dialogs = [...document.querySelectorAll('dialog.project-modal')];
   dialogs.forEach((dialog) => {
     const frames = [...dialog.querySelectorAll('iframe[data-project-video]')];
+    const recordings = [...dialog.querySelectorAll('video.project-recording')];
+    if (recordings.length) {
+      dialog.addEventListener('close', () => {
+        recordings.forEach((video) => video.pause());
+      });
+    }
     const syncFrames = () => {
       frames.forEach((frame) => {
         if (dialog.open) {
