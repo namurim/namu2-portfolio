@@ -3946,11 +3946,25 @@ uv pip install "mlagents==1.1.0" "numpy&lt;2" "setuptools==80.9.0"
       <ol class="career-contributions">
         <li><strong>Game 탭에서 한 개체 따라가기</strong> – 화면의 초록색 박스는 Walker가 걸어갈 목표를 보여줍니다.
           한 개체를 골라 발을 번갈아 디디는지, 중간에 넘어지지 않고 목표 방향으로 몇 걸음 이어가는지 관찰합니다.</li>
+        <li><strong>터미널에서 학습 진행 확인</strong> – 이 실험에서는 3만 스텝마다 <code>Step</code>(누적 학습 스텝),
+          <code>Time Elapsed</code>(경과 시간), <code>Mean Reward</code>(평균 누적 보상),
+          <code>Std of Reward</code>(누적 보상의 표준편차)가 출력됩니다. <code>Exported</code> 줄에는 Unity에서 재생할 수 있는
+          ONNX 모델의 저장 경로가 표시됩니다.</li>
         <li><strong>평균 누적 보상 읽기</strong> – TensorBoard의 <code>Environment/Cumulative Reward</code>는 한 시도에서 받은
           보상의 합을 평균낸 값입니다. 값이 오르면 목표 방향과 속도에 맞춰 움직이는 행동이 더 많은 점수를 얻고 있다는 신호입니다.</li>
         <li><strong>평균 에피소드 길이 함께 보기</strong> – <code>Environment/Episode Length</code>는 한 시도가 끝날 때까지의 평균 길이입니다.
           이 값과 보상이 함께 오르면, 방향과 속도를 맞추면서 시도를 더 오래 유지하는지 화면에서 살펴볼 근거가 생깁니다.</li>
       </ol>
+
+      <div class="dorm-gallery">
+        <figure>
+          <img src="assets/images/project/unity-walker/training-terminal.png" width="1720" height="913" loading="lazy"
+            alt="Walker 학습 터미널. 264만에서 348만 스텝까지 평균 보상이 29.635에서 56.239로 상승하고, 약 300만 스텝에서 ONNX 모델이 저장됐다.">
+          <figcaption><strong>실제 PPO 훈련 로그</strong> – 264만 스텝에서 평균 보상은 29.635였고, 348만 스텝에서는
+            56.239였습니다. 같은 구간에서 보상 표준편차도 21.988에서 52.596으로 커져, 평균이 개선되는 동안에도
+            시도별 결과의 편차가 컸습니다. 약 300만 스텝에서는 <code>Walker-2999999.onnx</code>가 저장됐습니다.</figcaption>
+        </figure>
+      </div>
 
       <h3 class="project-subheading">5. TensorBoard 학습 결과</h3>
       <div class="dorm-gallery">
