@@ -3847,6 +3847,172 @@ docker compose exec db psql -U lab -d lab -c &quot;SELECT &#x27;[1,2,3]&#x27;::v
           target="_blank" rel="noopener">GitHub &#8599;</a></div>
     </div>
   </dialog>
+  <dialog class="detail-modal project-modal" id="project-unity-walker" aria-labelledby="project-unity-walker-title">
+    <div class="modal-top">
+      <span class="eyebrow">REINFORCEMENT LEARNING</span>
+      <button type="button" class="modal-close" aria-label="팝업 닫기">×</button>
+    </div>
+    <div class="modal-content">
+      <p class="project-detail-category">교육용 실습 프로젝트 / Unity ML-Agents</p>
+      <h2 id="project-unity-walker-title">Unity ML-Agents — 사람형 보행 강화학습 실험</h2>
+      <p class="project-overview">Unity 공식 Walker 예제에서 사람형 에이전트가 균형을 잡고 <strong>초록색 목표 박스까지 걸어가도록</strong>
+        PPO로 훈련했습니다. Unity와 Python 훈련기를 연결하고, 학습 단계별 보행 영상과 TensorBoard 기록을 비교했습니다.</p>
+
+      <h3 class="project-subheading">1. Walker가 걷는 법을 배우는 과정</h3>
+      <ul class="career-contributions">
+        <li><strong>관찰</strong> – 에이전트는 각 신체 부위의 자세와 속도, 발의 접촉 상태, 목표의 상대 위치를 입력으로 받습니다.</li>
+        <li><strong>행동</strong> – 정책은 관절의 목표 회전과 힘을 정합니다. Unity 물리 엔진이 그에 따른 움직임을 계산합니다.</li>
+        <li><strong>보상</strong> – 목표 방향과 속도에 맞춰 이동할수록 보상이 높아집니다. 특정 신체 부위가 바닥에 닿으면 해당 시도를 종료합니다.</li>
+        <li><strong>정책 업데이트</strong> – Walker 10개가 각자의 경험을 만들고, Python의 PPO 훈련기가 그 경험으로 공통 정책 하나를 업데이트합니다.</li>
+      </ul>
+      <p class="project-overview">여기서 정책은 현재 몸 상태를 보고 다음 관절 움직임을 고르는 모델입니다. 같은 정책을 쓰더라도 Walker마다
+        현재 자세와 목표 위치가 달라서 화면에 서로 다른 움직임이 나타납니다. 한 캐릭터가 넘어져 해당 시도가 끝나면 그 캐릭터의
+        다음 시도가 시작되고, 다른 캐릭터는 각자의 시도를 계속합니다.</p>
+
+      <h3 class="project-subheading">2. PPO란?</h3>
+      <p class="project-overview"><strong>PPO(Proximal Policy Optimization)</strong>는 최근에 직접 모은 경험을 바탕으로,
+        앞으로 더 높은 보상을 받을 것으로 추정되는 행동이 더 자주 선택되도록 정책을 개선하는 강화학습 알고리즘입니다.
+        Walker에서는 같은 자세에서도 관절을 움직이는 방법을 여러 가지로 시도하고, 그 결과로 받은 보상을 이용해 다음 정책을 학습합니다.</p>
+      <p class="project-overview">PPO는 업데이트 전후의 행동 확률을 비교합니다. 확률 비율이 일정 범위를 벗어나면 학습 목표에서 얻는
+        이득을 잘라내는 <strong>클리핑</strong>을 적용해, 한 번의 업데이트에서 정책이 급격히 바뀔 유인을 줄입니다.
+        여러 관절을 동시에 제어하는 Walker에서는 이 방식으로 정책을 조금씩 개선할 수 있습니다.</p>
+      <p class="project-overview"><strong>이 실험에서 PPO를 선택한 이유</strong> – Walker의 관절 회전과 힘은 연속적인 값이고,
+        ML-Agents가 Walker 훈련 환경에 맞춘 공식 PPO 설정(<code>config/ppo/Walker.yaml</code>)을 제공합니다. 같은 정책을 쓰는
+        Walker 10개가 Unity에서 동시에 경험을 모을 수 있어, 현재 정책으로 새 경험을 자주 수집하는 PPO의 훈련 방식에도 잘 맞았습니다.</p>
+      <p class="project-overview"><a class="text-link" href="https://arxiv.org/abs/1707.06347"
+          target="_blank" rel="noopener">PPO 원 논문 ↗</a></p>
+
+      <details class="walker-methods">
+        <summary>LLM 후학습에서 SFT·DPO·PPO 비교</summary>
+        <p class="project-overview">LLM 후학습은 사전학습된 대규모 언어 모델을 지시나 사람의 선호에 맞게 추가로 학습시키는 단계입니다.
+          이 단계에는 SFT, DPO, PPO 기반 RLHF를 사용할 수 있습니다. <strong>RLHF(Reinforcement Learning from Human Feedback)</strong>는
+          사람의 피드백을 활용하는 강화학습입니다. 예를 들어 사람이 같은 질문의 두 답변 중 더 나은 답변을 고르면, 그 선택을 모아
+          새 답변에 점수를 매기는 보상 모델을 학습시킵니다. PPO는 그 점수를 바탕으로 언어 모델을 추가로 훈련할 수 있습니다.</p>
+        <p class="project-overview">SFT는 모범 답변을, DPO는 답변 쌍의 선호를,
+          PPO 기반 RLHF는 선호를 바탕으로 학습한 보상 모델의 점수를 이용합니다.</p>
+        <ul class="career-contributions">
+          <li><strong>SFT(Supervised Fine-Tuning), 지도 미세조정</strong> – 질문과 모범 답변을 한 쌍으로 주고, 모델이 모범 답변처럼
+            응답하도록 학습합니다.
+            <br><strong>장점</strong> – 원하는 답변 형식이나 지시를 따르는 방식을 직접 가르치기 좋습니다.
+            <br><strong>단점</strong> – 다양한 질문에 대한 품질 좋은 예시가 필요하고, 예시에 없는 상황에는 약할 수 있습니다.</li>
+          <li><strong>DPO(Direct Preference Optimization), 직접 선호 최적화</strong> – 같은 질문에 대한 두 답변 중 어느 쪽이
+            더 좋은지 표시한 데이터로 모델을 조정합니다. RLHF의 목적에서 유도됐으며, 정해진 선호 데이터로 직접 학습합니다.
+            <br><strong>장점</strong> – 별도 보상 모델 학습과 PPO 훈련 단계 없이 선호 차이를 반영할 수 있습니다.
+            <br><strong>단점</strong> – 선호 판단의 품질과 답변 쌍이 얼마나 다양한지에 영향을 받습니다.</li>
+          <li><strong>PPO 기반 강화학습</strong> – 모델이 직접 내놓은 행동이나 답변에 보상을 매기고, 그 보상이 높아지는 방향으로 정책을 조정합니다.
+            언어 모델에서는 사람의 선호로 학습한 보상 모델과 PPO를 조합하는 RLHF 방식이 한 예입니다.
+            <br><strong>장점</strong> – 모범 행동을 일일이 제공하기 어려워도 결과에 점수를 매길 수 있으면 시도하면서 배울 수 있습니다.
+            <br><strong>단점</strong> – 훈련 중 새 경험을 계속 수집해야 하고, 보상이 잘못 설계되면 의도와 다른 행동을 배울 수 있습니다.</li>
+        </ul>
+        <p class="project-overview">Walker 실험에서는 초기 정책부터 PPO로 훈련했습니다. 이때 보상은 사람의 선호 대신 Unity가 계산한
+          이동 방향과 속도에 따라 정해집니다. PPO는 이처럼 정책을 처음 훈련할 때도, 이미 학습된 모델을 추가로 훈련할 때도 사용할 수 있습니다.</p>
+        <p class="project-overview">
+          <a class="text-link" href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener">InstructGPT 논문 ↗</a>
+          <a class="text-link" href="https://arxiv.org/abs/2305.18290" target="_blank" rel="noopener">DPO 원 논문 ↗</a>
+        </p>
+      </details>
+
+      <h3 class="project-subheading">3. Windows에서 환경 설정과 실행</h3>
+      <ol class="career-contributions">
+        <li><strong>Unity Hub에서 Editor 설치</strong> – Hub에 로그인하고 Unity 6 Editor를 설치합니다.
+          이 실습에서는 <code>6000.6.12f1</code>에서 공식 예제 프로젝트를 열어 훈련을 확인했습니다.</li>
+        <li><strong>공식 예제 열기</strong> – ML-Agents <code>release/4.1.0</code> 소스를 내려받아 압축을 풀고, Hub의
+          <strong>Projects → Add → Add project from disk</strong>에서 소스 안의 <code>Project</code> 폴더를 선택합니다.
+          에셋 가져오기가 끝나면 <code>Assets/ML-Agents/Examples/Walker/Scenes/Walker.unity</code>를 엽니다.
+          Unity에서 씬(Scene)은 캐릭터, 바닥, 목표물, 카메라 등의 배치를 저장한 파일입니다. 이 파일을 열면 Walker 훈련 환경을 볼 수 있습니다.</li>
+        <li><strong>Python 훈련 환경 구성</strong> – Python 3.10.12로 별도 가상 환경을 만듭니다. 이 실습은
+          ML-Agents Python 1.1.0과 PyTorch 2.2.2 CPU 버전을 사용했습니다. 아래는 <code>uv</code>가 설치된 상태에서
+          ML-Agents 소스 루트에서 실행하는 PowerShell 명령입니다.</li>
+      </ol>
+      <pre><code>uv python install 3.10.12
+uv venv --python 3.10.12 .venv
+uv pip install "torch==2.2.2" --index-url https://download.pytorch.org/whl/cpu
+uv pip install "mlagents==1.1.0" "numpy&lt;2" "setuptools==80.9.0"
+.\.venv\Scripts\mlagents-learn.exe --help</code></pre>
+      <p class="project-overview"><code>setuptools</code> 버전은 이 훈련기가 사용하는 <code>pkg_resources</code>를 포함한 버전으로 고정했습니다.</p>
+      <ol class="career-contributions" start="4">
+        <li><strong>PPO 훈련 시작</strong> – 아래 명령을 실행합니다. 터미널에 <code>Listening on port 5004</code>가
+          표시되면 Unity에서 <strong>Play</strong>를 누릅니다. <code>Connected new brain: Walker</code>가 출력되면 연결된 상태입니다.</li>
+      </ol>
+      <pre><code>.\.venv\Scripts\mlagents-learn.exe config\ppo\Walker.yaml --run-id=WalkerFirstRun --torch-device=cpu</code></pre>
+      <ol class="career-contributions" start="5">
+        <li><strong>훈련 관찰</strong> – Unity의 <strong>Game</strong> 탭에서 보행을 보고, 별도 터미널에서 TensorBoard를 실행한
+          뒤 브라우저의 <code>http://127.0.0.1:6006/</code>에서 수치를 확인합니다.
+          체크포인트와 ONNX 모델은 <code>results/WalkerFirstRun/Walker/</code>에 기록됩니다.</li>
+      </ol>
+      <pre><code>.\.venv\Scripts\tensorboard.exe --logdir results\WalkerFirstRun --host 127.0.0.1 --port 6006</code></pre>
+
+      <h3 class="project-subheading">4. 실행 화면과 로그를 함께 보는 방법</h3>
+      <ol class="career-contributions">
+        <li><strong>Game 탭에서 한 개체 따라가기</strong> – 화면의 초록색 박스는 Walker가 걸어갈 목표를 보여줍니다.
+          한 개체를 골라 발을 번갈아 디디는지, 중간에 넘어지지 않고 목표 방향으로 몇 걸음 이어가는지 관찰합니다.</li>
+        <li><strong>평균 누적 보상 읽기</strong> – TensorBoard의 <code>Environment/Cumulative Reward</code>는 한 시도에서 받은
+          보상의 합을 평균낸 값입니다. 값이 오르면 목표 방향과 속도에 맞춰 움직이는 행동이 더 많은 점수를 얻고 있다는 신호입니다.</li>
+        <li><strong>평균 에피소드 길이 함께 보기</strong> – <code>Environment/Episode Length</code>는 한 시도가 끝날 때까지의 평균 길이입니다.
+          이 값과 보상이 함께 오르면, 방향과 속도를 맞추면서 시도를 더 오래 유지하는지 화면에서 살펴볼 근거가 생깁니다.</li>
+      </ol>
+
+      <h3 class="project-subheading">5. TensorBoard 학습 결과</h3>
+      <div class="dorm-gallery">
+        <figure>
+          <img src="assets/images/project/unity-walker/cumulative-reward.png" width="1741" height="685" loading="lazy"
+            alt="TensorBoard 평균 누적 보상 그래프. 초반 약 −0.68에서 381만 스텝의 57.40까지 증가.">
+          <figcaption><strong>평균 누적 보상</strong> – 초반 약 −0.68에서 381만 스텝의 57.40까지 올랐습니다.
+            목표 방향과 속도에 맞춰 움직이는 행동이 학습을 거치며 더 높은 보상을 얻었습니다.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/images/project/unity-walker/episode-length.png" width="1725" height="705" loading="lazy"
+            alt="TensorBoard 평균 에피소드 길이 그래프. 초반 약 11.69에서 381만 스텝의 43.02까지 증가.">
+          <figcaption><strong>평균 에피소드 길이</strong> – 초반 약 11.69에서 381만 스텝의 43.02로 늘었습니다.
+            한 번의 시도를 더 오래 유지했고, 약 300만 스텝 이후로 증가 폭이 특히 커졌습니다.</figcaption>
+        </figure>
+      </div>
+      <p class="project-overview">초반에는 보상이 먼저 오르고 에피소드 길이는 한동안 비슷했습니다. 이후 두 지표가 함께 상승하면서
+        목표 방향으로 움직이는 점수와 시도를 유지하는 길이가 모두 개선됐습니다. 초록색 박스까지의 도달은 아래 최종 영상에서 확인할 수 있습니다.</p>
+      <h3 class="project-subheading">6. 학습 단계별 보행 성능 비교</h3>
+      <div class="dorm-gallery">
+        <figure>
+          <video class="project-recording" controls playsinline preload="metadata" aria-label="Walker 학습 초기 보행 영상">
+            <source src="assets/images/project/unity-walker/초기%20성능.mp4" type="video/mp4">
+          </video>
+          <figcaption><strong>초기 성능</strong> – 제자리에서 균형을 잃고 넘어지는 일이 잦아, 목표 방향으로 걸음을 이어가기 어렵습니다.</figcaption>
+        </figure>
+        <figure>
+          <video class="project-recording" controls playsinline preload="metadata" aria-label="Walker 학습 중간 보행 영상">
+            <source src="assets/images/project/unity-walker/중간%20성능.mp4" type="video/mp4">
+          </video>
+          <figcaption><strong>중간 성능</strong> – 균형을 잠시 유지하며 초록색 박스 방향으로 몇 걸음 이동합니다.</figcaption>
+        </figure>
+        <figure>
+          <video class="project-recording" controls playsinline preload="metadata" aria-label="Walker 최종 보행 영상">
+            <source src="assets/images/project/unity-walker/최종%20성능.mp4" type="video/mp4">
+          </video>
+          <figcaption><strong>최종 성능</strong> – 걸음을 이어가며 초록색 목표 박스까지 도달하는 데 성공합니다.</figcaption>
+        </figure>
+      </div>
+      <h3 class="project-subheading">7. 실험에서 확인한 것</h3>
+      <ul class="career-contributions">
+        <li><strong>무엇을 했나</strong> – Unity 공식 Walker 환경을 Python의 PPO 훈련기에 연결해 사람형 에이전트를 훈련했습니다.
+          TensorBoard 두 지표와 초기·중간·최종 영상을 비교해, 제자리에서 자주 넘어지던 에이전트가 걸음을 이어가 초록색 목표 박스까지
+          도달하는 모습을 확인했습니다.</li>
+        <li><strong>무엇을 배웠나</strong> – 관찰은 에이전트가 판단에 쓸 정보를 정하고, 행동은 제어할 관절 움직임을 정하며,
+          보상은 어떤 결과를 좋은 행동으로 볼지 정합니다. 이번 실험에서는 보상이 먼저 올랐고 시도를 유지하는 길이는 뒤이어 늘었습니다.
+          그래서 보상 곡선과 에피소드 길이를 함께 보고, 목표 도달은 실행 영상에서 확인했습니다.</li>
+        <li><strong>강화학습으로 무엇을 할 수 있나</strong> – 목표와 보상을 정의하면, 매 순간의 관절 움직임을 하나씩 지정하기 어려운
+          문제도 시뮬레이션 속 반복 경험으로 제어 방법을 학습할 수 있습니다. 사람형 보행에서 사용한 접근은 로봇의 균형 제어처럼
+          여러 동작을 조율하며 목표를 달성해야 하는 문제에도 적용할 수 있습니다.</li>
+      </ul>
+      <div class="project-technologies"><span>Technologies</span>
+        <ul class="hashtag-list">
+          <li>#Unity</li><li>#ML-Agents</li><li>#PPO</li><li>#Python</li><li>#PyTorch</li><li>#TensorBoard</li>
+        </ul>
+      </div>
+      <div class="project-resource-links">
+        <a class="text-link" href="https://github.com/Unity-Technologies/ml-agents/tree/release/4.1.0"
+          target="_blank" rel="noopener">Unity ML-Agents 공식 예제 ↗</a>
+      </div>
+    </div>
+  </dialog>
 </body>
 
 </html>

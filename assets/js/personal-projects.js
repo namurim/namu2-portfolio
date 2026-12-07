@@ -114,6 +114,16 @@
           <span class="project-card-summary">웹캠과 MP4에서 몸의 관절을 찾고, 선택한 사람의 움직임을 따라가는 데스크톱 데모</span>
           <span class="project-card-arrow" aria-hidden="true">↗</span>
         </button>
+        <button class="undergrad-card project-image-preview" type="button" data-dialog="project-unity-walker"
+          aria-haspopup="dialog">
+          <span class="project-cover-image" aria-hidden="true">
+            <img src="assets/images/project/unity-walker/cumulative-reward.png" alt="" loading="lazy">
+          </span>
+          <span class="project-card-year">교육용 실습 프로젝트</span>
+          <strong>Unity ML-Agents — 사람형 보행 강화학습 실험</strong>
+          <span class="project-card-summary">공식 Walker 예제를 PPO로 훈련하고, 보상과 에피소드 길이의 변화를 TensorBoard로 확인한 실습</span>
+          <span class="project-card-arrow" aria-hidden="true">↗</span>
+        </button>
 `;
 
   if (projectList) {

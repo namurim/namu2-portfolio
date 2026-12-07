@@ -3594,6 +3594,29 @@ body.modal-is-open {
   line-height: 1.6
 }
 
+#project-unity-walker pre {
+  overflow-x: auto;
+  padding: 14px 16px;
+  border: 1px solid #e8e8e8;
+  border-radius: 8px;
+  background: #fafafa;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+#project-unity-walker .walker-methods {
+  margin: 20px 0;
+  padding: 14px 18px;
+  border: 1px solid #e8e8e8;
+  border-radius: 8px;
+  background: #fafafa;
+}
+
+#project-unity-walker .walker-methods summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
 /* First project images as consistent card covers */
 .undergrad-card.project-image-preview {
   overflow: hidden;
