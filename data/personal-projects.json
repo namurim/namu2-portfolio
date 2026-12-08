@@ -594,7 +594,7 @@
   },
   {
     "id": "voice-notepad",
-    "name": "말로 푸는 교실 — Whisper·에이전트 기반 음성 판서 도구",
+    "name": "말로 푸는 교실 — Whisper·멀티 에이전트 기반 음성 판서 도구",
     "year": "개인 프로젝트",
     "category": "Speech-to-Text & Agent Workflows",
     "summary": "음성 설명을 문장 정리·물리 검토·학생 수준의 설명으로 연결해, 선생님 단독 풀이와 전문가 협업을 비교하는 수업 도구",
