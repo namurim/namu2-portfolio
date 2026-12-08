@@ -119,9 +119,19 @@
           <span class="project-cover-image" aria-hidden="true">
             <img src="assets/images/project/unity-walker/cumulative-reward.png" alt="" loading="lazy">
           </span>
-          <span class="project-card-year">교육용 실습 프로젝트</span>
+          <span class="project-card-year">개인 프로젝트</span>
           <strong>Unity ML-Agents — 사람형 보행 강화학습 실험</strong>
           <span class="project-card-summary">공식 Walker 예제를 PPO로 훈련하고, 보상과 에피소드 길이의 변화를 TensorBoard로 확인한 실습</span>
+          <span class="project-card-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="undergrad-card project-image-preview" type="button" data-dialog="project-robot-arm-twin"
+          aria-haspopup="dialog">
+          <span class="project-cover-image" aria-hidden="true">
+            <img src="assets/images/project/robot-arm-twin/shoulder-trace.png" alt="" loading="lazy">
+          </span>
+          <span class="project-card-year">개인 프로젝트</span>
+          <strong>SO-100 — 실측 로그 기반 로봇팔 디지털 트윈 프로토타입</strong>
+          <span class="project-card-summary">실제 로봇팔 동작을 Unity에서 재현하고, 같은 자세에서 속도와 관절 각도를 바꿔 비교하는 시뮬레이션</span>
           <span class="project-card-arrow" aria-hidden="true">↗</span>
         </button>
 `;
