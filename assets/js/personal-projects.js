@@ -96,7 +96,7 @@
           data-dialog="project-voice-notepad" aria-haspopup="dialog"><span class="project-cover-image"
             aria-hidden="true"><img src="assets/images/project/voice-notepad/%EC%B2%AB%ED%99%94%EB%A9%B4.PNG" alt=""
               loading="lazy" style="object-position:center 12%"></span><span class="project-card-year">개인
-            프로젝트</span><strong>말로 푸는 교실 — Whisper·에이전트 기반 음성 판서 도구</strong><span class="project-card-summary">음성 설명을 문장
+            프로젝트</span><strong>말로 푸는 교실 — Whisper·멀티 에이전트 기반 음성 판서 도구</strong><span class="project-card-summary">음성 설명을 문장
             정리·물리 검토·학생 수준의 설명으로 연결해, 선생님 단독 풀이와 전문가 협업을 비교하는 수업 도구</span><span class="project-card-arrow"
             aria-hidden="true">↗</span></button><button class="undergrad-card project-image-preview" type="button"
           data-dialog="project-avatar-tracker" aria-haspopup="dialog"><span class="project-cover-image"
