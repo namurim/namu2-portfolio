@@ -102,7 +102,8 @@
   margin-top: 0
 }
 
-#project-docker-practice .compose-code {
+#project-docker-practice .compose-code,
+#project-kubernetes-lab .compose-code {
   margin: 16px 0 23px;
   padding: 20px;
   overflow-x: auto;
@@ -116,11 +117,91 @@
   max-height: 540px
 }
 
-#project-docker-practice .compose-code code {
+#project-docker-practice .compose-code code,
+#project-kubernetes-lab .compose-code code {
   white-space: pre;
   font-family: Consolas, monospace;
   background: none;
   color: inherit
+}
+
+#project-kubernetes-lab .kubernetes-structure {
+  margin: 20px 0 28px;
+}
+
+#project-kubernetes-lab .kubernetes-structure-box,
+#project-kubernetes-lab .kubernetes-control-plane,
+#project-kubernetes-lab .kubernetes-worker {
+  padding: 14px;
+  border: 1px solid #9aacc4;
+  border-radius: 7px;
+}
+
+#project-kubernetes-lab .kubernetes-control-plane {
+  margin-top: 10px;
+  background: #dbeafe;
+  color: #172942;
+}
+
+#project-kubernetes-lab .kubernetes-control-plane p {
+  margin: 4px 0 0;
+}
+
+#project-kubernetes-lab .kubernetes-placement {
+  padding: 8px 0;
+  text-align: center;
+}
+
+#project-kubernetes-lab .kubernetes-worker-nodes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 10px;
+}
+
+#project-kubernetes-lab .kubernetes-pod {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 8px;
+  border: 1px dashed #9aacc4;
+  border-radius: 5px;
+}
+
+#project-kubernetes-lab .kubernetes-pod span {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #e5edff;
+  color: #172942;
+}
+
+#project-kubernetes-lab .kubernetes-structure figcaption {
+  margin-top: 8px;
+}
+
+#project-kubernetes-lab .rolling-update-settings {
+  margin: 16px 0;
+  padding: 12px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+}
+
+#project-kubernetes-lab .rolling-update-settings > summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#project-kubernetes-lab .kubernetes-command-list dt {
+  display: list-item;
+  list-style-type: disc;
+  margin-inline-start: 1.25em;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+#project-kubernetes-lab .kubernetes-command-list dd {
+  margin: 4px 0 16px 1.25em;
 }
 
 #project-docker-practice .compose-inline {
@@ -201,7 +282,8 @@
     padding: 17px
   }
 
-  #project-docker-practice .compose-code {
+  #project-docker-practice .compose-code,
+  #project-kubernetes-lab .compose-code {
     padding: 15px;
     font-size: 11px
   }

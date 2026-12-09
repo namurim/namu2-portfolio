@@ -72,6 +72,12 @@
               loading="lazy"></span><span class="project-card-year">교육용 실습 프로젝트</span><strong>과일 이미지 분류·유사 이미지 검색·스타일 변환
             실습</strong><span class="project-card-summary">분류 모델 학습·임베딩 검색과 Magenta 스타일 전이를 연결하는 교육용 실습</span><span
             class="project-card-arrow" aria-hidden="true">↗</span></button><button
+          class="undergrad-card project-image-preview" type="button" data-dialog="project-kubernetes-lab"
+          aria-haspopup="dialog"><span class="project-cover-image" aria-hidden="true"><img
+              src="assets/images/project/kubernetes-lab/single-node-replicas-3-dashboard.png" alt="" loading="lazy"></span><span
+            class="project-card-year">구조 학습</span><strong>쿠버네티스 구조 학습 — Nginx 배포·확장·버전 교체</strong><span
+            class="project-card-summary">Deployment로 파드를 늘리고 Service로 연결한 뒤 페이지 버전을 바꿔 본 로컬 실습</span><span
+            class="project-card-arrow" aria-hidden="true">↗</span></button><button
           class="undergrad-card project-image-preview" type="button" data-dialog="project-reply-studio"
           aria-haspopup="dialog"><span class="project-cover-image" aria-hidden="true"><img
               src="assets/images/project/reply-studio/%EB%A6%AC%ED%94%8C%EB%9D%BC%EC%9D%B4%20%EB%A9%94%EC%9D%B8%ED%99%94%EB%A9%B4.png"
