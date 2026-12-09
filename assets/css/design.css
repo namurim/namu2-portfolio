@@ -4888,3 +4888,178 @@ header .nav {
 #project-robot-arm-twin .unity-guide-content {
   padding: 0 16px 12px;
 }
+
+/* DayPlan MCP walkthrough */
+#project-dayplan .dayplan-mcp-diagram {
+  display: grid;
+  gap: 10px;
+  margin: 24px 0;
+  padding: clamp(16px, 3vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+}
+#project-dayplan .dayplan-mcp-node {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+#project-dayplan .dayplan-mcp-host {
+  border-color: #a9b8c9;
+  background: #eef3f8;
+}
+#project-dayplan .dayplan-mcp-connection {
+  text-align: center;
+  color: var(--muted);
+  font-size: .9rem;
+}
+#project-dayplan .dayplan-mcp-connection span {
+  display: inline-block;
+  margin: 2px 8px;
+  font-weight: 700;
+}
+#project-dayplan .dayplan-mcp-diagram figcaption {
+  color: var(--muted);
+  line-height: 1.65;
+}
+#project-dayplan .dayplan-mcp-code {
+  margin: 12px 0 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+}
+#project-dayplan .dayplan-mcp-code > summary {
+  padding: 12px 16px;
+  cursor: pointer;
+  font-weight: 600;
+}
+#project-dayplan .dayplan-mcp-code > div {
+  padding: 0 16px 14px;
+}
+#project-dayplan .dayplan-mcp-code pre {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 12px;
+  background: #eef1f4;
+  border-radius: 6px;
+}
+
+#project-transformer-classification-labs .classification-code {
+  margin: 14px 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+#project-transformer-classification-labs .classification-code > summary {
+  padding: 12px 16px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+#project-transformer-classification-labs .classification-code > pre {
+  overflow-x: auto;
+  padding: 12px 16px;
+  margin: 0;
+}
+
+#project-text-to-sql .text-to-sql-code pre {
+  margin: 12px 0 20px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+
+#project-image-classification .fruit-model-flow {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+#project-image-classification .fruit-model-flow div {
+  display: grid;
+  gap: 4px;
+}
+
+#project-image-classification .fruit-model-arrow {
+  text-align: center;
+}
+
+#project-image-classification .fruit-model-flow .fruit-model-outputs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+#project-image-classification .fruit-model-outputs > div {
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+#project-image-classification .fruit-lab-code pre {
+  overflow-x: auto;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+
+#project-image-classification .fruit-label-table {
+  margin: 12px 0 20px;
+  overflow-x: auto;
+}
+
+#project-image-classification .fruit-label-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#project-image-classification .fruit-label-table th,
+#project-image-classification .fruit-label-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+#project-image-classification .fruit-label-table thead {
+  background: var(--bg);
+}
+
+
+#project-reply-studio .reply-prompt-code {
+  margin: 12px 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+#project-reply-studio .reply-prompt-code > summary {
+  padding: 12px 16px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+#project-reply-studio .reply-prompt-code > div {
+  padding: 0 16px 12px;
+}
+
+#project-reply-studio .reply-prompt-code pre {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 12px;
+  border-radius: 6px;
+  background: #eef1f4;
+}

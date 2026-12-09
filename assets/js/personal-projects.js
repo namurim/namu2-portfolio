@@ -47,12 +47,6 @@
             class="project-card-year">구조 학습</span><strong>Docker Practice — Docker로 웹·DB·모델 배포하기</strong><span
             class="project-card-summary">웹·API·DB와 모델 서버를 연결하고 pgvector·파일 볼륨·모델 경로 마운트와 서비스 이름 기반 통신·healthcheck를 구성한
             Docker 실습</span><span class="project-card-arrow" aria-hidden="true">↗</span></button><button
-          class="undergrad-card project-image-preview" type="button" data-dialog="project-text-to-sql"
-          aria-haspopup="dialog"><span class="project-cover-image" aria-hidden="true"><img
-              src="assets/images/project/texttosql/%ED%95%99%EC%8A%B5%20%EA%B7%B8%EB%9E%98%ED%94%84.PNG" alt=""
-              loading="lazy"></span><span class="project-card-year">교육용 실습 프로젝트</span><strong>BERT·GPT-2 기반 Text-to-SQL
-            실습</strong><span class="project-card-summary">영어 질문을 SQL로 변환하며 인코더–디코더 학습과 토큰 단위 생성을 익히는 실습</span><span
-            class="project-card-arrow" aria-hidden="true">↗</span></button><button
           class="undergrad-card project-image-preview classification-labs-card" type="button"
           data-dialog="project-transformer-classification-labs" aria-haspopup="dialog"><span class="project-cover-image"
             aria-hidden="true"><img
@@ -60,6 +54,12 @@
               alt="" loading="lazy"></span><span class="project-card-year">교육용 실습 프로젝트</span><strong>Transformer 기반
             텍스트·이미지·소리 분류 실습</strong><span class="project-card-summary">BERT와 ViT를 활용해 서로 다른 입력의 전처리와 분류 모델 학습 흐름을 익히는 세
             가지 실습</span><span class="project-card-arrow" aria-hidden="true">↗</span></button><button
+          class="undergrad-card project-image-preview" type="button" data-dialog="project-text-to-sql"
+          aria-haspopup="dialog"><span class="project-cover-image" aria-hidden="true"><img
+              src="assets/images/project/texttosql/%ED%95%99%EC%8A%B5%20%EA%B7%B8%EB%9E%98%ED%94%84.PNG" alt=""
+              loading="lazy"></span><span class="project-card-year">교육용 실습 프로젝트</span><strong>BERT·GPT-2 기반 Text-to-SQL
+            실습</strong><span class="project-card-summary">영어 질문을 SQL로 변환하며 인코더–디코더 학습과 토큰 단위 생성을 익히는 실습</span><span
+            class="project-card-arrow" aria-hidden="true">↗</span></button><button
           class="undergrad-card project-image-preview" type="button" data-dialog="project-pdf-rag"
           aria-haspopup="dialog"><span class="project-cover-image" aria-hidden="true"><img
               src="assets/images/project/rag_system/rag_system.png" alt="" loading="lazy"></span><span
