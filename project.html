@@ -3486,20 +3486,25 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\run.ps1 --video "1.mp4"</c
       <h3 class="project-subheading">프로젝트 개요</h3>
       <p class="project-overview">카메라나 영상 파일 속 얼굴의 움직임을 읽어 간단한 3D 아바타에 반영하는 브라우저 기반 테스트 도구입니다. 얼굴 특징점과 표정 수치, 아바타 반응을 한
         화면에 표시해 실제 얼굴의 변화가 어떤 값과 움직임으로 연결되는지 확인할 수 있도록 만들었습니다. 아바타는 Three.js 도형으로 직접 구성했습니다.</p>
+      <h3 class="project-subheading">실행 영상</h3>
+      <p class="project-overview">테스트 영상을 앱에 넣고 얼굴 추적을 실행한 화면입니다. 왼쪽의 얼굴 위에 표시되는 점과 오른쪽 아바타의 고개·눈·입 움직임을 함께 볼 수 있습니다.</p>
       <div class="dorm-gallery">
-        <figure><a href="assets/images/project/avatar-tracker/%EC%B2%AB%ED%99%94%EB%A9%B4.PNG" target="_blank"
-            rel="noopener"><img src="assets/images/project/avatar-tracker/%EC%B2%AB%ED%99%94%EB%A9%B4.PNG"
-              alt="Avatar Tracker 첫 화면 &#183; 카메라&#183;영상 입력과 3D 얼굴" loading="lazy"></a>
-          <figcaption>Avatar Tracker 첫 화면 &#183; 카메라&#183;영상 입력과 3D 얼굴</figcaption>
+        <figure>
+          <video class="project-recording" controls playsinline preload="none"
+            poster="assets/images/project/avatar-tracker/head-tilt.png" aria-label="Avatar Tracker 실행 영상">
+            <source src="assets/images/project/avatar-tracker/avatar-tracker-demo.mp4" type="video/mp4">
+            <a href="assets/images/project/avatar-tracker/avatar-tracker-demo.mp4">실행 영상 열기</a>
+          </video>
+          <figcaption>Avatar Tracker 실행 영상 · 입력 영상과 아바타 움직임 비교</figcaption>
         </figure>
       </div>
       <h3 class="project-subheading">MediaPipe · 얼굴에서 정보 얻기</h3>
       <p class="project-overview">MediaPipe는 Google의 머신러닝 기능을 앱에서 사용할 수 있게 해주는 도구 모음입니다. 이 프로젝트에서는 <strong>Face
-          Landmarker</strong>의 사전학습 모델을 사용해 영상에서 얼굴 특징점, 눈 감김·입 벌림·미소 등의 표정 값과 고개 방향을 얻습니다. 화면에는 478개 특징점과 주요 표정 수치를
+          Landmarker</strong>의 사전학습 모델을 사용해 영상에서 얼굴 특징점, 눈 감김·입 벌림 등의 표정 값과 고개 방향을 얻습니다. 화면에는 478개 특징점과 주요 표정 수치를
         표시합니다. 모델을 새로 학습하지 않고 브라우저에서 추론합니다.</p>
       <h3 class="project-subheading">Three.js · 추출한 값을 움직임으로 표현하기</h3>
       <p class="project-overview">Three.js는 브라우저에서 3D 장면을 만들고 그리는 <strong>JavaScript 그래픽 라이브러리</strong>입니다. 분석된 정보를 눈에
-        보이는 움직임으로 표현하는 역할을 맡습니다. 구 형태의 얼굴에 눈과 입을 구성하고, MediaPipe가 반환한 값을 머리 회전·눈 크기·입 높이와 입꼬리 곡선에 연결했습니다.</p>
+        보이는 움직임으로 표현하는 역할을 맡습니다. 구 형태의 얼굴에 눈과 입을 구성하고, MediaPipe가 반환한 값을 머리 회전·양쪽 눈의 감김·입을 벌리는 높이에 연결했습니다.</p>
       <div class="project-role"><strong style="font-weight:700">처리 흐름</strong>
         <p>카메라·영상 입력 → 유효한 프레임 준비 → MediaPipe 얼굴 분석 → 특징점·표정·방향 추출 → Three.js 아바타와 수치 표시</p>
       </div>
@@ -3507,49 +3512,87 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\run.ps1 --video "1.mp4"</c
       <ul class="career-contributions">
         <li>얼굴 특징점과 눈·입·윤곽 표시</li>
         <li>고개 방향을 아바타 회전에, 눈 감김을 각 눈의 크기에 연결</li>
-        <li>입 벌림과 미소에 따라 입의 높이·너비·입꼬리 곡선을 갱신</li>
+        <li>입 벌림 값에 따라 입의 높이를 바꾸고, 고개를 돌려도 입이 얼굴 곡면을 따라가게 구현</li>
         <li>표정 값 보간으로 아바타 움직임을 부드럽게 연결</li>
       </ul>
       <h3 class="project-subheading">얼굴 움직임과 아바타 반응</h3>
-      <p class="project-overview">얼굴이 기울어지고 웃는 영상 프레임에서 아바타의 고개와 입꼬리가 함께 변하는 모습을 확인했습니다. 같은 프레임의 수치 화면에서는 미소 값이 0.87로
-        표시됩니다.</p>
+      <p class="project-overview">영상 속 얼굴에서 눈·입·얼굴 윤곽에 해당하는 점을 찾고, 눈 감김과 입 벌림의 정도, 고개 방향을 아바타에 반영했습니다.</p>
       <div class="dorm-gallery">
-        <figure><a href="assets/images/project/avatar-tracker/%EC%96%BC%EA%B5%B4%20%EC%9B%80%EC%A7%81%EC%9E%841.PNG"
-            target="_blank" rel="noopener"><img
-              src="assets/images/project/avatar-tracker/%EC%96%BC%EA%B5%B4%20%EC%9B%80%EC%A7%81%EC%9E%841.PNG"
-              alt="고개 기울임과 미소를 아바타에 반영한 화면" loading="lazy"></a>
-          <figcaption>고개 기울임과 미소를 아바타에 반영한 화면</figcaption>
+        <figure><a href="assets/images/project/avatar-tracker/head-tilt.png" target="_blank" rel="noopener">
+          <img src="assets/images/project/avatar-tracker/head-tilt.png" alt="영상 속 인물이 옆으로 고개를 기울이고 아바타가 따라가는 화면" loading="lazy"></a>
+          <figcaption>고개 기울임 · 영상 속 인물이 옆으로 고개를 기울이면 아바타도 같은 방향으로 기울어집니다.</figcaption>
         </figure>
-        <figure><a
-            href="assets/images/project/avatar-tracker/%EC%96%BC%EA%B5%B4%20%EC%9B%80%EC%A7%81%EC%9E%841%20%EA%B0%92%EB%93%A4.PNG"
-            target="_blank" rel="noopener"><img
-              src="assets/images/project/avatar-tracker/%EC%96%BC%EA%B5%B4%20%EC%9B%80%EC%A7%81%EC%9E%841%20%EA%B0%92%EB%93%A4.PNG"
-              alt="표정 수치와 전체 표정 값 &#183; 미소 0.87" loading="lazy"></a>
-          <figcaption>표정 수치와 전체 표정 값</figcaption>
+        <figure><a href="assets/images/project/avatar-tracker/mouth-opening.png" target="_blank" rel="noopener">
+          <img src="assets/images/project/avatar-tracker/mouth-opening.png" alt="입 벌림 값 0.07과 살짝 열린 아바타의 입" loading="lazy"></a>
+          <figcaption>입 벌림 · 입을 살짝 열었을 때 추정값이 0.07로 표시되고 아바타의 입도 열립니다.</figcaption>
+        </figure>
+        <figure><a href="assets/images/project/avatar-tracker/eyes-closing.png" target="_blank" rel="noopener">
+          <img src="assets/images/project/avatar-tracker/eyes-closing.png" alt="양쪽 눈 감김 값과 얇아진 아바타의 눈" loading="lazy"></a>
+          <figcaption>눈 감김 · 왼쪽과 오른쪽 눈의 값이 각각 0.65와 0.74로 표시되고, 아바타의 눈도 얇아집니다.</figcaption>
         </figure>
       </div>
-      <h3 class="project-subheading">눈 감김과 표정 변화 확인</h3>
-      <p class="project-overview">눈을 감은 프레임에서는 왼쪽·오른쪽 눈 감김 값이 각각 0.67·0.63으로 나타나며 아바타의 눈도 얇아집니다. 다른 프레임에서는 눈 감김 값이 낮아지고
-        미소 값이 0.47로 바뀌며 눈이 열리고 입꼬리가 올라가는 모습을 볼 수 있습니다.</p>
+      <h3 class="project-subheading">한계 · 얼굴 특징점을 찾지 못하는 자세</h3>
+      <p class="project-overview">얼굴 특징점은 눈가·입술·얼굴 윤곽 같은 위치를 나타내는 좌표입니다. 고개를 크게 뒤로 젖힌 장면에서는 모델이 그 점들을 찾지 못해 영상 위의 점 표시가 사라졌습니다. 이때 앱에는 눈·입·고개 움직임을 반영할 값이 들어오지 않아 아바타가 기본 자세로 돌아갑니다. 화면의 0.00은 앱이 추적 데이터를 받지 못했을 때 표시하는 기본값입니다.</p>
       <div class="dorm-gallery">
-        <figure><a href="assets/images/project/avatar-tracker/%EC%96%BC%EA%B5%B4%20%EC%9B%80%EC%A7%81%EC%9E%842.PNG"
-            target="_blank" rel="noopener"><img
-              src="assets/images/project/avatar-tracker/%EC%96%BC%EA%B5%B4%20%EC%9B%80%EC%A7%81%EC%9E%842.PNG"
-              alt="눈 감김 수치와 아바타의 눈 크기 변화" loading="lazy"></a>
-          <figcaption>눈 감김 수치와 아바타의 눈 크기 변화</figcaption>
-        </figure>
-        <figure><a href="assets/images/project/avatar-tracker/%EC%96%BC%EA%B5%B4%20%EC%9B%80%EC%A7%81%EC%9E%843.PNG"
-            target="_blank" rel="noopener"><img
-              src="assets/images/project/avatar-tracker/%EC%96%BC%EA%B5%B4%20%EC%9B%80%EC%A7%81%EC%9E%843.PNG"
-              alt="눈을 뜨고 미소 짓는 프레임의 표정&#183;방향 값과 아바타 반응" loading="lazy"></a>
-          <figcaption>눈을 뜨고 미소 짓는 프레임의 표정&#183;방향 값과 아바타 반응</figcaption>
+        <figure><a href="assets/images/project/avatar-tracker/face-tracking-lost.png" target="_blank" rel="noopener">
+          <img src="assets/images/project/avatar-tracker/face-tracking-lost.png" alt="고개를 크게 뒤로 젖히자 얼굴 특징점이 사라지고 아바타가 기본 자세로 돌아간 화면" loading="lazy"></a>
+          <figcaption>추적이 끊긴 프레임 · 얼굴 점이 사라지고 아바타는 정면의 기본 자세로 돌아갑니다.</figcaption>
         </figure>
       </div>
-      <h3 class="project-subheading">배운 점</h3>
+      <h3 class="project-subheading">실제 코드로 보는 얼굴 정보 추출</h3>
+      <h4>1. 영상 프레임 한 장을 모델에 넣기</h4>
+      <p class="project-overview"><code>src/main.js</code>에서 카메라나 영상 파일의 현재 화면을 <code>captureFrame()</code>으로 복사합니다. MediaPipe는 이 화면에서 얼굴을 찾아 특징점 좌표, 눈과 입이 얼마나 움직였는지 나타내는 점수, 고개 방향 정보를 반환합니다.</p>
+      <pre class="routing-code"><code>if (!captureFrame(video, inferenceCanvas)) { lastVideoTime = -1; return; }
+lastResult = tracker.detectForVideo(inferenceCanvas, now);
+face = readFace(lastResult);
+drawLandmarks(canvas, lastResult, $('points').checked);</code></pre>
+      <h4>2. 화면에 그릴 좌표와 아바타에 넣을 값 꺼내기</h4>
+      <p class="project-overview"><code>src/face.js</code>의 <code>landmarks</code>는 영상 위에 찍는 눈가·입술·얼굴 윤곽 등의 좌표입니다. 아바타에는 모델이 별도로 계산한 눈 감김(<code>eyeBlinkLeft</code>, <code>eyeBlinkRight</code>)과 입 벌림(<code>jawOpen</code>) 점수, 고개 회전각을 사용합니다. 얼굴을 찾지 못하면 <code>null</code>을 반환합니다.</p>
+      <pre class="routing-code"><code>const landmarks = result.faceLandmarks?.[0];
+if (!landmarks) return null;
+
+const scores = Object.fromEntries(
+  (result.faceBlendshapes?.[0]?.categories || []).map(c =&gt; [c.categoryName, c.score])
+);
+const matrix = result.facialTransformationMatrixes?.[0]?.data;
+const angles = new Euler(0, 0, 0, 'YXZ');
+if (matrix) angles.setFromRotationMatrix(new Matrix4().fromArray(matrix), 'YXZ');
+
+return {
+  landmarks, scores, yaw: angles.y, pitch: angles.x, roll: angles.z,
+  blinkLeft: scores.eyeBlinkLeft || 0, blinkRight: scores.eyeBlinkRight || 0,
+  jaw: scores.jawOpen || 0
+};</code></pre>
+      <h4>3. 추출한 값을 아바타 움직임에 연결하기</h4>
+      <p class="project-overview"><code>src/avatar.js</code>에서는 직전 값과 새 값 사이를 부드럽게 연결한 뒤 고개를 돌리고, 양쪽 눈의 높이를 각각 줄여 눈 감김을 표현합니다. 입 벌림 값은 <code>src/mouth.js</code>로 넘겨 입의 높이와 곡면 위 위치를 갱신합니다.</p>
+      <pre class="routing-code"><code>const direction = mirror ? -1 : 1;
+head.rotation.set(current.pitch, current.yaw * direction, current.roll * direction, 'YXZ');
+left.scale.y = 1 - .95 * THREE.MathUtils.smoothstep(
+  mirror ? current.blinkLeft : current.blinkRight, .10, .80
+);
+right.scale.y = 1 - .95 * THREE.MathUtils.smoothstep(
+  mirror ? current.blinkRight : current.blinkLeft, .10, .80
+);
+mouth.update(current.jaw);</code></pre>
+
+      <h3 class="project-subheading">얼굴 추적과 아바타 표현에 쓰이는 핵심 코드</h3>
+      <div class="routing-table-wrap">
+        <table class="routing-table">
+          <thead><tr><th scope="col">파일</th><th scope="col">역할</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>src/main.js</code></th><td>카메라와 영상 파일을 열고 매 프레임마다 얼굴 분석, 화면 수치, 아바타를 갱신합니다.</td></tr>
+            <tr><th scope="row"><code>src/frame.js</code></th><td>분석할 영상 프레임 한 장을 Canvas에 복사합니다.</td></tr>
+            <tr><th scope="row"><code>src/face.js</code></th><td>MediaPipe 모델을 불러오고 특징점·표정 값·고개 방향을 읽습니다. 영상 위 얼굴 점도 그립니다.</td></tr>
+            <tr><th scope="row"><code>src/avatar.js</code></th><td>Three.js로 얼굴과 눈을 만들고, 추출한 값으로 고개와 눈·입을 움직입니다.</td></tr>
+            <tr><th scope="row"><code>src/mouth.js</code></th><td>입 벌림에 맞춰 입의 높이를 변경하고, 입이 얼굴 곡면을 따라가도록 모양을 계산합니다.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="project-subheading">얼굴 정보 추출 실습에서 배운 점</h3>
       <ul class="career-contributions">
-        <li>사전학습된 MediaPipe Face Landmarker 모델을 불러와, 실제 영상에서 얼굴 특징점과 표정 값이 추출되는 과정을 확인했습니다.</li>
-        <li>추출한 값을 Three.js 아바타에 연결해 얼굴 움직임에 따라 눈과 입의 모양, 고개 방향이 변하도록 구현했습니다.</li>
-        <li>실제 얼굴의 변화와 모델 출력, 아바타 반응을 함께 보며 사전학습 모델의 결과를 직접 활용하는 흐름을 익혔습니다.</li>
+        <li><strong>얼굴 위에 점을 찍는 값과 아바타를 움직이는 값은 쓰임이 다릅니다.</strong> 눈꺼풀과 입술의 좌표를 보면 눈과 입이 얼마나 열렸는지 추정할 수 있습니다. 이 프로젝트에서는 좌표로 영상 위에 점을 찍고, 아바타의 눈과 입에는 MediaPipe가 별도로 제공하는 눈 감김·입 벌림 점수를 사용했습니다. 고개가 돌아가거나 기울어진 정도는 모델의 방향 정보에서 각도로 계산해 아바타 머리에 적용했습니다.</li>
+        <li><strong>추출한 값을 어떻게 연결하느냐에 따라 같은 표정도 다르게 보입니다.</strong> 깜빡임은 짧아서 눈이 빠르게 반응하도록 조정했고, 고개와 입은 프레임마다 갑자기 튀지 않도록 이전 값에서 새 값으로 부드럽게 움직이게 했습니다.</li>
+        <li><strong>얼굴을 찾지 못한 프레임에는 별도 처리가 필요합니다.</strong> 고개를 크게 젖혀 특징점이 사라졌을 때는 추적 실패로 처리하고, 아바타를 기본 자세로 돌려놓았습니다.</li>
       </ul>
       <div class="project-technologies"><span>Technologies</span>
         <ul class="hashtag-list">

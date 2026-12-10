@@ -100,7 +100,7 @@
             정리·물리 검토·학생 수준의 설명으로 연결해, 선생님 단독 풀이와 전문가 협업을 비교하는 수업 도구</span><span class="project-card-arrow"
             aria-hidden="true">↗</span></button><button class="undergrad-card project-image-preview" type="button"
           data-dialog="project-avatar-tracker" aria-haspopup="dialog"><span class="project-cover-image"
-            aria-hidden="true"><img src="assets/images/project/avatar-tracker/%EC%B2%AB%ED%99%94%EB%A9%B4.PNG" alt=""
+            aria-hidden="true"><img src="assets/images/project/avatar-tracker/head-tilt.png" alt=""
               loading="lazy" style="object-position:center 20%"></span><span class="project-card-year">개인
             프로젝트</span><strong>Avatar Tracker — 얼굴 추적 테스트</strong><span class="project-card-summary">MediaPipe로 얼굴 특징점과
             표정을 읽고, Three.js로 만든 3D 얼굴에 눈·입·고개 움직임을 반영하는 웹 실습</span><span class="project-card-arrow"
